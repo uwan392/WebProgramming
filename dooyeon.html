@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>팀프로젝트</title>
+    <style>
+        body {
+            background-color: rgb(172, 172, 172);
+        }
+
+        h1 {
+            color: black;
+            text-align: left;
+        }
+
+        p {
+            font-family: Verdana;
+            font-size: 20px;
+        }
+
+        .number {
+            width: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>집중력 시공간 지각 문제해결 능력 훈련</h1>
+    <img border="3" width="500px" src="word.jpg">
+    <div><span id="answer1">
+            <h4>Q1.위의 암호를 사용하여 '건강'이라는 글자를 만들어 보세요.</h4>
+        </span></div>
+    <input type="text" id="input1">
+    <button id="button1">입력</button>
+    <h3>-------------------------------------------------------</h3>
+    <div><span id="answer2">
+            <h4>Q2.위의 암호를 사용하여 '회복'이라는 글자를 만들어 보세요.</h4>
+        </span></div>
+    <input type="text" id="input2">
+    <button id="button2">입력</button>
+
+    <script>
+        const answer1 = "◁♡◀◁◎▼";
+        const answer2 = "♠★♣▣◁";
+        document.getElementById("button1").addEventListener("click", () => {
+            const personAns = document.getElementById("input1").value;
+            if (personAns === answer1) {
+                alert("Q1 문제 정답입니다!");
+            } else {
+                alert("Q1 문제 틀렸습니다. 다시 풀어보세요!");
+            }
+        });
+        document.getElementById("button2").addEventListener("click", () => {
+            const personAns = document.getElementById("input2").value;
+            if (personAns === answer2) {
+                alert("Q2 문제 정답입니다!");
+            } else {
+                alert("Q2 문제 틀렸습니다. 다시 풀어보세요!");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

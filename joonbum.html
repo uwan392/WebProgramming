@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍_ljb</title>
+    <style>
+        #grid {
+            display:grid;
+            grid-template-columns: repeat(12, 50px);
+            gap:5px;
+            margin-top:20px;
+        }
+        .cell {
+            width:50px;
+            height:50px;
+            font-size:18px;
+            cursor:pointer;
+        }
+        #info {
+            margin-top:15px;
+            font-size:20px;
+        }
+        #startBtn {
+            width:150px;
+            height:50px;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>시공간 지각 집중력 훈련</h1>
+    <button id="startBtn">검사 시작</button>
+    <div id="info"></div>
+    <div id="grid"></div>
+    <script>
+        let targetNum = null;       
+        let wrongCount = 0;        
+        let correctCount = 0;     
+        let totalCorrect = 0;     
+
+        const $startBtn=document.querySelector('#startBtn');
+        const $grid=document.querySelector('#grid');
+        const $info=document.querySelector('#info');
+
+        $startBtn.addEventListener('click', () => {
+            initGame();
+            makeGrid();
+        });
+
+        function initGame(){
+            wrongCount=0;
+            correctCount=0;
+            totalCorrect=0;
+
+            targetNum=Math.floor(Math.random() * 10);
+            $info.textContent=`숫자 ${targetNum} 을(를) 모두 찾아 클릭하세요.`;
+
+            $grid.innerHTML='';
+        }
+
+        function makeGrid() {
+            for (let i=0;i<96;i++){
+                let num=Math.floor(Math.random()*10);
+                if(num===targetNum)totalCorrect++;
+
+                const btn=document.createElement('button');
+                btn.className='cell';
+                btn.textContent=num;
+                btn.addEventListener('click',onClickCell);
+                $grid.appendChild(btn);
+            }
+        }
+
+        function onClickCell(event){
+            const btn=event.target;
+            const clickedNum=Number(btn.textContent);
+
+            if (btn.disabled)return;
+
+            if (clickedNum === targetNum){
+                btn.textContent="O";
+                btn.style.backgroundColor="#FFD228	";
+                correctCount++;
+            }
+            else {
+                btn.textContent = "X";
+                btn.style.backgroundColor = "#EB0000";
+                wrongCount++;
+            }
+            btn.disabled = true;
+            if (correctCount==totalCorrect) {
+                finishGame();
+            }
+        }
+
+        function finishGame(){
+            $info.innerHTML=`검사종료.<br>틀린 횟수: <b>${wrongCount}</b>`;
+        }
+    </script>
+</body>
+</html>

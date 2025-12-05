@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인하대 재활훈련</title>
+</head>
+
+<body>
+    <h1>기억력 언어 문제해결 능력 훈련</h1>
+    <img src="인하대 재활.bmp" width="600px">
+    <p>위 그림을 보고 질문에 답하시오.</p>
+
+    <p>Q1. 에볼라는 어느 지역에서 시작되었나요?</p>
+    <input id="q1" type="text" placeholder="Q1의 정답을 입력하세요.">
+    <p>Q2. 에볼라에 감염되면 치사율이 얼마인가요?</p>
+    <input id="q2" type="text" placeholder="Q2의 정답을 입력하세요.">
+    <p>Q3. 에볼라의 백신이 개발되어 있나요?</p>
+    <input id="q3" type="text" placeholder="Q3의 정답을 입력하세요.">
+    <br><br>
+    <button onclick="check()">정답 제출</button>
+
+    <script>
+        function check() {
+            let Q1 = document.getElementById("q1").value;
+            let Q2 = document.getElementById("q2").value;
+            let Q3 = document.getElementById("q3").value;
+            let result = document.getElementById("result");
+
+            if (Q1 === '') {
+                alert('Q1의 정답을 입력하세요.');
+                return;
+            }
+            if (Q2 === '') {
+                alert('Q2의 정답을 입력하세요.');
+                return;
+            }
+            if (Q3 === '') {
+                alert('Q3의 정답을 입력하세요.');
+                return;
+            }
+
+            let wrong = 0;
+            if (Q1 !== "서아프리카"){
+                alert('1번 문제 오답!');
+                wrong += 1;
+            }
+            if (Q2 !== "90%"){
+                alert('2번 문제 오답!');
+                wrong += 1;
+            }
+            if (Q2 !== "아니오"){
+                alert('3번 문제 오답!');
+                wrong += 1;
+            }
+            if (wrong === 0){
+                alert('정답을 다 맞췄습니다!');
+            } else {
+                alert('문제를 다시 풀어보세요.');
+            }
+        }
+    </script>
+</body>
+
+</html>

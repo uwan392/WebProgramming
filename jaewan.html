@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최재완 페이지</title>
+    <style>
+        table {
+            border: 2px solid #Ccc;
+            border-collapse: separate;
+            margin: 20px;
+        }
+
+        td {
+            border: 2px solid #ccc;
+            width: 45px;
+            height: 28px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>집중력 시공간 지각 훈련</h1>
+    <h2>Q. 다음 곱셈 규칙을 보고 빈칸에 들어갈 숫자를 쓰세요.</h2>
+
+    <table id="grid"></table>
+    <button id="check">정답 확인</button>
+    <button id="new">새 문제</button>
+    <p id="msg"></p>
+
+    <script>
+        const ROWS = 5;
+        const COLS = 10;
+        const grid = document.getElementById('grid');
+        const msg = document.getElementById('msg');
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function makeProblems() {
+            grid.innerHTML = '';
+            msg.textContent = '';
+
+            for (let i = 0; i < ROWS; i++) {
+                const tr = document.createElement('tr');
+
+                const base = randInt(1, 9);
+                const mult = randInt(2, 9);
+                const blank = randInt(0, COLS - 1);
+
+                for (let j = 0; j < COLS; j++) {
+                    const td = document.createElement('td');
+                    const value = base * (mult + j);
+
+                    if (j === blank) {
+                        td.innerHTML = `<input type="text" data-answer="${value}">`;
+                    } else {
+                        td.textContent = value;
+                    }
+
+                    tr.appendChild(td);
+                }
+
+                grid.appendChild(tr);
+            }
+        }
+
+        document.getElementById('check').onclick = () => {
+            const inputs = grid.querySelectorAll('input');
+            let allCorrect = true;
+
+            inputs.forEach(inp => {
+                const right = Number(inp.dataset.answer);
+                const user = Number(inp.value);
+                if (user !== right) allCorrect = false;
+            });
+
+            if (allCorrect) {
+                msg.textContent = '모두 맞았습니다.'
+            }
+            else {
+                msg.textContent = '틀린 곳이 있습니다. 다시 확인해 보세요.';
+            }
+        };
+
+        document.getElementById('new').onclick = makeProblems;
+
+        makeProblems();
+    </script>
+</body>
+
+</html>
